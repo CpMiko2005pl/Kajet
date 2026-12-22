@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kajet">
+  <defs>
+    <linearGradient id="okladka" x1="0" y1="0" x2=".55" y2="1">
+      <stop offset="0" stop-color="#3352da"/>
+      <stop offset=".45" stop-color="#2743c4"/>
+      <stop offset="1" stop-color="#1b2f94"/>
+    </linearGradient>
+    <clipPath id="ksztalt"><rect x="60" y="20" width="392" height="472" rx="52"/></clipPath>
+  </defs>
+  <g clip-path="url(#ksztalt)">
+    <rect x="60" y="20" width="392" height="472" fill="url(#okladka)"/>
+    <rect x="60" y="20" width="58" height="472" fill="#14236f"/>
+    <rect x="118" y="20" width="6" height="472" fill="#fff" opacity=".16"/>
+    <rect x="376" y="20" width="34" height="472" fill="#e5383b"/>
+  </g>
+  <rect x="152" y="104" width="196" height="172" rx="20" fill="#fff"/>
+  <path d="M182 208c10-44 34-62 40-44 7 22-22 62-8 66 16 4 24-52 42-50 15 2-6 42 9 46 16 4 24-26 53-30" fill="none" stroke="#1b2f94" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

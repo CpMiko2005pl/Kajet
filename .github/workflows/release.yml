@@ -1,0 +1,97 @@
+name: Instalatory
+# Tag vX.Y.Z (taki sam jak "version" w package.json): testy, instalatory na trzy systemy i wydanie na GitHubie.
+# Ręczne uruchomienie: to samo bez wydania, pliki są w artefaktach.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: instalatory-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+jobs:
+  buduj:
+    name: ${{ matrix.nazwa }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nazwa: windows-x64, system: windows-latest, buduj: npm run dist:win, test: ./scripts/test-win.ps1, pliki: 'wydanie/*.exe' }
+          - { nazwa: linux-x64, system: ubuntu-22.04, buduj: npm run dist:linux, test: bash scripts/test-linux.sh, pliki: "wydanie/*.deb\nwydanie/*.AppImage" }
+          - { nazwa: mac-arm64, system: macos-15, buduj: npm run dist:mac -- --arm64, test: bash scripts/test-mac.sh, pliki: 'wydanie/*.dmg' }
+          - { nazwa: mac-x64, system: macos-15-intel, buduj: npm run dist:mac -- --x64, test: bash scripts/test-mac.sh, pliki: 'wydanie/*.dmg' }
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tag zgodny z wersją w package.json
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm test
+      - name: Obrazki instalatora
+        if: runner.os == 'Windows'
+        run: npm run installer-art
+      - name: Budowanie
+        run: ${{ matrix.buduj }}
+      - name: Instalacja i uruchomienie gotowego programu
+        timeout-minutes: 10
+        run: ${{ matrix.test }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kajet-${{ matrix.nazwa }}
+          path: ${{ matrix.pliki }}
+          if-no-files-found: error
+          compression-level: 0
+      - name: Zrzut ekranu i dziennik z testu
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-${{ matrix.nazwa }}
+          path: test-wynik/
+          if-no-files-found: ignore
+
+  wydanie:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: buduj
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kajet-*
+          path: pliki
+          merge-multiple: true
+      - name: Komplet plików i sumy kontrolne
+        run: |
+          set -euo pipefail
+          w=${GITHUB_REF_NAME#v}
+          cd pliki
+          for p in "Kajet-Setup-$w.exe" "Kajet-$w-linux-amd64.deb" "Kajet-$w-linux-x86_64.AppImage" "Kajet-$w-mac-arm64.dmg" "Kajet-$w-mac-x64.dmg"; do
+            test -s "$p" || { echo "Brak pliku $p"; exit 1; }
+          done
+          sha256sum Kajet-* | tee SHA256SUMS.txt
+      - name: Szkic wydania, wysyłka plików, publikacja
+        run: |
+          set -euo pipefail
+          stan=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2>/dev/null || true)
+          if [ "$stan" = false ]; then echo "Wydanie $GITHUB_REF_NAME jest już opublikowane."; exit 1; fi
+          if [ -z "$stan" ]; then
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Kajet ${GITHUB_REF_NAME#v}" --notes-file build/release-notes.md
+          fi
+          gh release upload "$GITHUB_REF_NAME" pliki/* --clobber
+          test "$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets | length')" -eq 6
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest

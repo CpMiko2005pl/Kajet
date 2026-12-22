@@ -1,0 +1,63 @@
+{
+  "name": "kajet",
+  "productName": "Kajet",
+  "version": "1.0.0",
+  "description": "Notatnik na Windows, macOS i Linuksa: przyjemny edytor, foldery i tagi, zadania z terminami, kalendarz, fiszki, mapa połączeń i szyfrowany sejf. Wszystko zostaje na Twoim komputerze.",
+  "main": "dist-app/main.js",
+  "engines": {
+    "node": ">=22.7"
+  },
+  "author": "BiNoX <197139355+CpMiko2005pl@users.noreply.github.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/CpMiko2005pl/Kajet",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CpMiko2005pl/Kajet.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node scripts/build.js && electron .",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:ui": "node scripts/build.js && node tests/ui/uruchom.js",
+    "icon": "electron scripts/make-icon.js",
+    "installer-art": "electron scripts/make-installer-art.js",
+    "dist:win": "node scripts/build.js --prod && electron-builder --win nsis --x64 --publish never",
+    "dist:linux": "node scripts/build.js --prod && electron-builder --linux deb AppImage --x64 --publish never",
+    "dist:mac": "node scripts/build.js --prod && electron-builder --mac dmg --publish never"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/figtree": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@fontsource-variable/literata": "5.3.1",
+    "@fontsource/patrick-hand": "5.3.1",
+    "@preact/signals": "2.12.0",
+    "@tiptap/core": "3.35.3",
+    "@tiptap/extension-bubble-menu": "3.35.3",
+    "@tiptap/extension-code-block-lowlight": "3.35.3",
+    "@tiptap/extension-details": "3.35.3",
+    "@tiptap/extension-highlight": "3.35.3",
+    "@tiptap/extension-list": "3.35.3",
+    "@tiptap/extension-mathematics": "3.35.3",
+    "@tiptap/extension-subscript": "3.35.3",
+    "@tiptap/extension-superscript": "3.35.3",
+    "@tiptap/extension-table": "3.35.3",
+    "@tiptap/extension-text-align": "3.35.3",
+    "@tiptap/extension-text-style": "3.35.3",
+    "@tiptap/extensions": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "@tiptap/suggestion": "3.35.3",
+    "docx": "9.19.0",
+    "electron": "33.2.1",
+    "electron-builder": "26.15.3",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "katex": "0.18.10",
+    "lowlight": "3.3.0",
+    "lucide-static": "1.95.0",
+    "marked": "18.4.4",
+    "preact": "11.3.0",
+    "rcedit": "4.0.1"
+  }
+}

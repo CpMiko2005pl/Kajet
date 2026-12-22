@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Szybka notatka</title>
+    <style>
+      :root { color-scheme: light dark; --tlo: #ffffff; --brzeg: #d9dde8; --tekst: #1c2236; --cichy: #6f778f; --blad: #b1233f; }
+      @media (prefers-color-scheme: dark) { :root { --tlo: #1d2029; --brzeg: #363b49; --tekst: #e8eaf2; --cichy: #8d95ab; --blad: #ff93a4; } }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body { display: flex; flex-direction: column; background: var(--tlo); color: var(--tekst); border: 1px solid var(--brzeg); font: 15px/1.55 'Segoe UI', system-ui, sans-serif; }
+      header { -webkit-app-region: drag; padding: 11px 16px 5px; font-size: 13px; font-weight: 600; color: var(--cichy); user-select: none; }
+      textarea { flex: 1; resize: none; border: 0; outline: 0; padding: 4px 16px; background: transparent; color: inherit; font: inherit; }
+      textarea::placeholder { color: var(--cichy); }
+      footer { display: flex; justify-content: space-between; gap: 12px; padding: 8px 16px 11px; font-size: 12.5px; color: var(--cichy); user-select: none; }
+      #blad { color: var(--blad); }
+    </style>
+  </head>
+  <body>
+    <header>Szybka notatka</header>
+    <textarea id="tekst" autofocus aria-label="Treść szybkiej notatki" placeholder="Pierwsza linia to tytuł&#10;- [ ] zadanie&#10;- punkt listy"></textarea>
+    <footer><span id="blad" role="alert"></span><span id="skroty">Ctrl+Enter zapisuje, Esc chowa</span></footer>
+    <script src="./szybka.js"></script>
+  </body>
+</html>

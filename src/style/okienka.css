@@ -1,0 +1,125 @@
+/* Okna: wspólne */
+.stopka { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 22px 16px; border-top: 1px solid var(--linia); }
+.modal .stopka { margin: 0; } .stopka p { flex: 1; color: var(--tekst2); font-size: 13px; }
+.okno-wzor form, .okno-przyp form { grid-auto-rows: max-content; }
+.podpis-pola { font-weight: 600; } .podpis-pola small { font-weight: 400; margin-left: 4px; }
+.rzad { display: flex; flex-wrap: wrap; gap: 8px; }
+.na-lewo { margin-right: auto; }
+.uwaga { display: grid; gap: 6px; padding: 11px 14px; border-radius: var(--r2); background: color-mix(in oklab, var(--ostrzez) 11%, var(--uniesione)); }
+.uwaga .wiersz-ust { border: 0; padding: 4px 0 0; } .uwaga small, .uwaga p { color: var(--tekst); }
+[data-motyw='ciemny'] .modal .wybor button.wl { background: color-mix(in oklab, var(--tekst) 17%, var(--uniesione)); }
+.klawisze { display: inline-flex; gap: 3px; } .klawisze kbd { color: var(--tekst2); font-size: 12px; padding: 1px 6px; background: var(--kartka); }
+.odnosnik { display: inline-flex; align-items: center; gap: 5px; color: color-mix(in oklab, var(--akcent) 88%, var(--tekst)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* podgląd kartki: prawdziwe klasy edytora, tylko pomniejszone */
+.probka { container-type: inline-size; overflow: hidden; background: var(--lista); border-radius: var(--r2); border: 1px solid var(--linia); user-select: none; }
+.probka .kartka { zoom: .68; margin: 0 auto; min-height: 100%; border-radius: 0; box-shadow: none; }
+.probka .naglowek { padding-top: 24px; padding-bottom: 14px; } .probka .naglowek-tytul { font-size: 28px; white-space: pre-wrap; } .probka .naglowek-ikona { font-size: 34px; }
+.probka .tresc { padding-bottom: 24px; user-select: none; } .probka .tresc summary { cursor: default; }
+
+/* rysunek */
+.modal.okno-rysunek { width: 100%; max-width: 1500px; height: calc(100vh - 48px); position: relative; }
+.modal-tlo:has(.okno-rysunek) { padding: 24px; }
+.okno-rysunek > header { padding: 10px 12px 4px 18px; } .okno-rysunek h2 { font-size: 17px; }
+.rys-pasek { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 2px 14px 8px; border-bottom: 1px solid var(--linia); }
+.rys-grupa { display: flex; align-items: center; gap: 1px; } .rys-grupa + .rys-grupa { padding-left: 10px; border-left: 1px solid var(--linia); }
+.rys-kolor { width: 27px; height: 30px; display: grid; place-items: center; border-radius: var(--r1); position: relative; cursor: pointer; }
+.rys-kolor i { width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in oklab, var(--tekst) 25%, transparent); }
+@media (max-width: 800px) { .rys-pasek { gap: 4px 6px; } .rys-grupa + .rys-grupa { padding-left: 6px; } .rys-pasek .rys-kolor { width: 25px; } .rys-pasek .guzik { width: 28px; min-width: 28px; padding: 0; } }
+.rys-kolor.wl i { box-shadow: 0 0 0 2px var(--uniesione), 0 0 0 4px var(--akcent); }
+.rys-kolor.wlasny i { background: conic-gradient(#c0273f, #e3b008, #14785a, #2743c4, #7a35a6, #c0273f); }
+.rys-kolor.wlasny input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .rys-kolor.wlasny:focus-within { outline: 2px solid var(--akcent); }
+.rys-grub { width: 17px; border-radius: 9px; background: currentColor; }
+.rys-pole { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #fff; touch-action: none; cursor: crosshair; outline-offset: -3px; }
+.rys-pole.reka { cursor: grab; } .rys-pole.reka:active { cursor: grabbing; } .rys-pole.gumka { cursor: none; }
+.rys-pole canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .rys-pole .zywo { pointer-events: none; }
+.rys-kolko { position: absolute; left: 0; top: 0; width: 18px; height: 18px; border: 1.5px solid #1c2236; border-radius: 50%; background: rgb(255 255 255 / .6); pointer-events: none; translate: -40px -40px; }
+.rys-info { position: absolute; inset: 0; display: grid; place-items: center; color: #586079; pointer-events: none; }
+.modal .rys-stopka { display: flex; align-items: center; gap: 8px; margin: 0; padding: 9px 14px; border-top: 1px solid var(--linia); }
+.rys-zoom { display: flex; align-items: center; margin-right: auto; font-variant-numeric: tabular-nums; } .rys-zoom .guzik { min-width: 32px; } .rys-zoom .guzik:nth-child(2) { min-width: 52px; }
+.rys-pytanie { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 24px; background: rgb(14 18 34 / .38); }
+
+/* wzór */
+.modal.okno-wzor { width: min(620px, 100%); }
+.wzor-podglad { min-height: 92px; max-height: 190px; overflow: auto; display: grid; place-items: center; padding: 10px 14px; border-radius: var(--r2); background: var(--kartka); border: 1px solid var(--linia); font-size: 18px; }
+.wzor-podglad .stary { opacity: .45; } .wzor-podglad p { color: var(--tekst2); font-size: 14px; } .wzor-podglad .katex-display { margin: 0; }
+.wzor-pole { font-family: var(--kod); font-size: 14px; } .wzor-blad { min-height: 20px; margin-top: -4px; font-size: 13px; color: var(--tekst2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.okno-wzor .wybor { justify-self: start; }
+.wzor-elementy { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); grid-auto-rows: 48px; gap: 5px; min-height: 101px; align-content: start; }
+.wzor-elementy button { display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--linia); font-size: 13px; overflow: hidden; } .wzor-elementy button:hover { background: var(--akcent-tlo); border-color: transparent; }
+.wzor-klaw { margin-right: auto; align-self: center; }
+
+/* daty */
+.modal.okno-data { width: 324px; } .okno-data .modal-srodek { display: grid; gap: 12px; }
+.kal-gora { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; } .kal-gora b { font-family: var(--tytuly); font-size: 16px; }
+.kalendarzyk table { width: 100%; border-collapse: collapse; table-layout: fixed; } .kalendarzyk th { font-size: 12px; font-weight: 600; color: var(--tekst2); height: 26px; } .kalendarzyk td { padding: 1px; }
+.kalendarzyk td button { width: 100%; height: 32px; border-radius: 8px; text-align: center; font-variant-numeric: tabular-nums; } .kalendarzyk td button:hover { background: var(--najazd); }
+.kalendarzyk .obcy { color: var(--tekst3); } .kalendarzyk .dzis { font-weight: 750; color: var(--akcent); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--akcent) 45%, transparent); }
+.kalendarzyk td .wybrany, .kalendarzyk td .wybrany:hover { background: var(--akcent); color: var(--na-akcencie); font-weight: 700; }
+.szybkie { display: flex; gap: 6px; } .szybkie .przycisk { flex: 1; padding: 0 8px; font-weight: 550; } .szybkie .przycisk.wl { border-color: var(--akcent); background: var(--akcent-tlo); }
+.szybkie.pion { flex-direction: column; } .szybkie.pion .przycisk { flex: none; justify-content: space-between; padding: 0 12px; } .szybkie.pion small { color: var(--tekst2); font-variant-numeric: tabular-nums; }
+.przyp-tytul { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modal.okno-przyp form { padding-bottom: 0; gap: 9px; } .modal.okno-wzor form { padding-bottom: 0; } .okno-przyp footer, .okno-wzor footer { margin-top: 0; position: sticky; bottom: 0; z-index: 1; margin-inline: -22px; padding: 10px 22px 14px; background: var(--uniesione); }
+@media (max-height: 640px) { .wzor-podglad { min-height: 76px; max-height: 100px; } .okno-przyp footer, .okno-wzor footer { border-top: 1px solid var(--linia); } }
+.przyp-uklad { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; } .przyp-obok { display: grid; gap: 8px; align-content: start; } .okno-przyp .wybor { justify-self: start; }
+
+/* podgląd obrazu */
+.modal-tlo:has(.okno-podglad) { padding: 0; background: rgb(12 14 22 / .9); }
+.modal.okno-podglad { width: 100vw; height: 100vh; max-height: none; border-radius: 0; background: none; box-shadow: none; color: #f2f4fa; }
+.podglad-pole { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; padding: 0; touch-action: none; outline-offset: -4px; outline-color: #93a7ff; }
+.podglad-pole img { max-width: calc(100vw - 64px); max-height: calc(100vh - 112px); cursor: zoom-in; background: #fff; } .podglad-pole img.duzy { cursor: grab; }
+.podglad-pasek { flex: none; display: flex; align-items: center; gap: 4px; padding: 8px 16px 12px; background: rgb(12 14 22 / .7); } .podglad-pasek .guzik { color: #d5d9e6; width: 36px; height: 36px; } .podglad-pasek .guzik:hover:not(:disabled) { background: rgb(255 255 255 / .14); color: #fff; }
+.podglad-pasek :focus-visible { outline-color: #93a7ff; }
+.podglad-podpis { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .podglad-skala { width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* paleta */
+.modal-tlo:has(.okno-paleta) { place-items: start center; padding-top: min(12vh, 90px); }
+.modal.okno-paleta { width: min(640px, 100%); max-height: min(560px, 82vh); }
+.paleta-pole { display: flex; align-items: center; gap: 11px; padding: 0 16px; border-bottom: 1px solid var(--linia); color: var(--tekst2); flex: none; } .paleta-pole input { flex: 1; min-width: 0; height: 54px; border: 0; outline: none; background: none; font-size: 17px; color: var(--tekst); }
+.paleta-lista { overflow-y: auto; padding: 6px 8px 8px; }
+.paleta-poz { display: flex; align-items: center; gap: 11px; min-height: 38px; padding: 6px 10px; border-radius: 8px; cursor: pointer; scroll-margin: 30px 0 8px; } .paleta-poz.wl { background: var(--akcent-tlo); }
+.paleta-tekst { flex: 1; min-width: 0; } .paleta-tekst b { display: block; font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .paleta-tekst small { display: block; color: var(--tekst2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.paleta-poz mark { background: none; color: color-mix(in oklab, var(--akcent) 88%, var(--tekst)); font-weight: 750; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.paleta-koniec { flex: none; max-width: 150px; color: var(--tekst2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* szablony */
+.modal.okno-szablony { width: min(880px, 100%); height: min(640px, calc(100vh - 48px)); }
+.szablony-uklad { flex: 1; min-height: 0; display: grid; grid-template-columns: 230px 1fr; }
+.szablony-lista { overflow-y: auto; padding: 0 10px 12px 14px; outline-offset: -3px; } .szablon { display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: 8px; cursor: pointer; } .szablon:hover { background: var(--najazd); } .szablon.wl { background: var(--akcent-tlo); font-weight: 600; }
+.szablony-podglad { min-width: 0; overflow-y: auto; padding: 0 22px 16px 8px; } .szablony-podglad .probka { min-height: 100%; display: flex; } .szablony-podglad .kartka { max-width: none !important; flex: 1; }
+
+/* ustawienia */
+.modal.okno-ustawienia { width: min(900px, 100%); height: min(660px, calc(100vh - 48px)); }
+.ust-uklad { flex: 1; min-height: 0; display: grid; grid-template-columns: 178px 1fr; }
+.ust-zakladki { display: flex; flex-direction: column; gap: 2px; padding: 4px 10px 12px 14px; overflow-y: auto; } .ust-zakladki button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--tekst2); font-weight: 550; } .ust-zakladki button:hover { background: var(--najazd); } .ust-zakladki button.wl { background: var(--akcent-tlo); color: color-mix(in oklab, var(--akcent) 80%, var(--tekst)); }
+.ust-tresc { overflow-y: auto; padding: 0 26px 24px 16px; container-type: inline-size; } .ust-tresc h3 { font-size: 16px; }
+.ust-pole { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 20px; padding: 12px 0; border-bottom: 1px solid var(--linia); } .ust-pole:last-child, .ust-tresc > .wiersz-ust:last-child { border-bottom: 0; }
+.ust-pole > :first-child { flex: 1 1 200px; } .ust-pole b { display: block; font-weight: 600; } .ust-pole small { display: block; max-width: 52ch; } .ust-tresc small { color: var(--tekst2); }
+.pole.krotkie { width: 120px; } .pole.srednie { width: 200px; }
+.ust-wyglad .ust-pole { display: grid; gap: 8px; }
+.ust-wyglad > .probka { position: sticky; top: 0; z-index: 1; height: 168px; margin-bottom: 4px; } .ust-wyglad .probka .kartka { zoom: .6; }
+@container (min-width: 640px) { .ust-wyglad { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 24px; align-items: start; } .ust-wyglad > .probka { order: 2; height: 440px; margin: 0; } .ust-wyglad .probka .kartka { zoom: .72; } }
+[data-szerokosc='waska'] .ust-probka .kartka { max-width: 74%; } [data-szerokosc='srednia'] .ust-probka .kartka { max-width: 88%; } [data-szerokosc='szeroka'] .ust-probka .kartka { max-width: 100%; }
+.akcenty, .papiery, .pisma { display: flex; flex-wrap: wrap; gap: 5px; } .akcenty button, .papiery button, .pisma button { border-radius: 8px; border: 1px solid var(--linia); font-weight: 500; }
+.akcenty button { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px 0 7px; } .akcenty i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: var(--na-akcencie); }
+.papiery button { width: 76px; padding: 5px 5px 6px; text-align: center; } .pisma button { padding: 6px 13px 7px; text-align: center; font-size: 13px; color: var(--tekst2); } .pisma b { display: block; font-size: 17px; font-weight: 500; color: var(--tekst); }
+:is(.akcenty, .papiery, .pisma) button:hover { background: var(--najazd); } :is(.akcenty, .papiery, .pisma) button.wl { border-color: var(--akcent); box-shadow: inset 0 0 0 1px var(--akcent); }
+.wycinek { --s: 9px; --l: color-mix(in oklab, var(--akcent) 42%, transparent); display: block; height: 36px; margin-bottom: 5px; border-radius: 5px; background-color: var(--kartka); box-shadow: inset 0 0 0 1px var(--linia); }
+.wycinek.linie { background-image: linear-gradient(var(--l) 1px, transparent 1px); background-size: 100% var(--s); } .wycinek.kratka { background-image: linear-gradient(var(--l) 1px, transparent 1px), linear-gradient(90deg, var(--l) 1px, transparent 1px); background-size: var(--s) var(--s); } .wycinek.kropki { background-image: radial-gradient(circle, var(--l) 1.1px, transparent 1.5px); background-size: var(--s) var(--s); }
+.suwak { display: flex; align-items: center; gap: 12px; } .suwak input { flex: 1; max-width: 280px; accent-color: var(--akcent); } .suwak output { min-width: 44px; font-variant-numeric: tabular-nums; }
+.nagraj { display: grid; gap: 6px; justify-items: end; max-width: 300px; margin-left: auto; } .nagraj > div { display: flex; gap: 6px; } .nagraj .slucha { border-color: var(--akcent); box-shadow: 0 0 0 3px var(--akcent-tlo); } .nagraj p { font-size: 13px; text-align: right; } .nagraj p:empty { display: none; } .ostrzezenie { color: var(--ostrzez); font-weight: 500; }
+.ust-tresc > .modal-tekst { margin-bottom: 10px; } .modal .sejf-form { padding: 14px 0; max-width: 340px; overflow: visible; } .haslo { display: grid; gap: 4px; font-weight: 550; } .haslo .pole { font-weight: 400; }
+.kopie { display: grid; padding: 4px 0 12px; border-bottom: 1px solid var(--linia); } .kopia { display: flex; align-items: center; gap: 14px; padding: 5px 0; } .kopia span { min-width: 150px; } .kopia small { flex: 1; font-variant-numeric: tabular-nums; } .kopia .przycisk { height: 30px; font-size: 13px; } .kopie > .rzad { margin-top: 8px; }
+.ust-folder { display: grid; gap: 7px; padding: 14px 0; border-bottom: 1px solid var(--linia); } .ust-folder code { font: 13px/1.4 var(--kod); overflow-wrap: anywhere; padding: 7px 10px; border-radius: 7px; background: var(--najazd); user-select: text; } .ust-folder small { max-width: 64ch; }
+.skroty { display: grid; gap: 16px; } .skroty h3 { margin-bottom: 4px; } .skroty dl { margin: 0; } .skroty dl > div { display: flex; align-items: baseline; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--linia); } .skroty dt { width: 150px; flex: none; } .skroty dd { margin: 0; }
+.o-gora { display: flex; align-items: center; gap: 18px; padding: 6px 0 20px; } .o-gora h3 { font-size: 20px; } .o-gora p { color: var(--tekst2); margin: 2px 0 6px; } .o-partnerzy { padding-top: 14px; border-top: 1px solid var(--linia); margin-bottom: 10px; }
+.partnerzy { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; } .partner { display: flex; flex-direction: column; border: 1px solid var(--linia); border-radius: var(--r2); overflow: hidden; background: var(--kartka); } .partner:hover { border-color: color-mix(in oklab, var(--tekst) 30%, transparent); } .partner > img, .cs { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; } .cs { display: block; position: relative; background: #0d1420; } .cs img { position: absolute; inset: 19% 0; width: 100%; height: 62%; } .partner b { display: flex; align-items: center; gap: 5px; padding: 10px 12px 0; } .partner small { padding: 2px 12px 12px; color: var(--tekst2); }
+
+/* powitanie: cały ekran, bo to pierwsza rzecz po instalacji */
+.modal-tlo:has(.okno-powitanie) { padding: 0; } .modal.okno-powitanie { width: 100vw; height: 100vh; max-height: none; border-radius: 0; background: var(--lista); }
+.pow-belka { height: 34px; flex: none; app-region: drag; }
+.modal.okno-powitanie form { flex: 1; min-height: 0; padding: 0; display: grid; grid-template-columns: minmax(400px, 46%) 1fr; gap: 0; overflow: hidden; }
+.pow-lewa { display: flex; flex-direction: column; min-height: 0; } .pow-srodek { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 8px; align-content: safe center; justify-items: start; padding: 0 28px 12px 40px; } .pow-srodek h1 { font-size: 32px; font-weight: 750; line-height: 1.1; } .pow-srodek .modal-tekst { max-width: 46ch; margin-bottom: 4px; } .pow-srodek .pole { max-width: 300px; } .pow-srodek .podpis-pola { margin-top: 6px; }
+.pow-dol { flex: none; display: flex; align-items: center; gap: 14px; padding: 12px 28px 22px 40px; } .pow-dol .przycisk { height: 40px; padding: 0 24px; font-size: 15px; }
+.probka.pow-probka { border: 0; border-radius: 0; background: var(--okladka); padding: 28px 0 0 36px; } .pow-probka .kartka { zoom: .9; max-width: none !important; border-radius: 12px 0 0 0; box-shadow: var(--cien1); }
+@media (max-height: 640px) { .pow-srodek > img { display: none; } .pow-srodek { gap: 6px; } .pow-srodek h1 { font-size: 25px; } .pow-srodek .papiery .wycinek { height: 22px; } .pow-srodek .podpis-pola { margin-top: 2px; } .pow-dol { padding-bottom: 14px; padding-top: 8px; } }

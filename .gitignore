@@ -1,0 +1,9 @@
+node_modules/
+dist-app/
+wydanie/
+test-wynik/
+# Obrazki instalatora rysuje scripts/make-installer-art.js (robi to też scripts/after-pack.js, gdy ich brakuje)
+build/instalator/
+*.log
+.DS_Store
+Thumbs.db

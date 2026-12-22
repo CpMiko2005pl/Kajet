@@ -1,0 +1,148 @@
+/* Kajet: zeszyt. Okładka (tło aplikacji) bierze odcień z akcentu, kartka jest czysta,
+   a czerwona linia marginesu to miejsce na uchwyty bloków. */
+@font-face { font-family: Figtree; src: url(@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 300 900; unicode-range: U+0100-02FF, U+1E00-1EFF, U+2020, U+20A0-20C0; }
+@font-face { font-family: Figtree; src: url(@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2) format('woff2'); font-weight: 300 900; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: Figtree; font-style: italic; src: url(@fontsource-variable/figtree/files/figtree-latin-ext-wght-italic.woff2) format('woff2'); font-weight: 300 900; unicode-range: U+0100-02FF; }
+@font-face { font-family: Figtree; font-style: italic; src: url(@fontsource-variable/figtree/files/figtree-latin-wght-italic.woff2) format('woff2'); font-weight: 300 900; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Bricolage; src: url(@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 200 800; unicode-range: U+0100-02FF; }
+@font-face { font-family: Bricolage; src: url(@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Literata; src: url(@fontsource-variable/literata/files/literata-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 200 900; unicode-range: U+0100-02FF; }
+@font-face { font-family: Literata; src: url(@fontsource-variable/literata/files/literata-latin-wght-normal.woff2) format('woff2'); font-weight: 200 900; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Literata; font-style: italic; src: url(@fontsource-variable/literata/files/literata-latin-ext-wght-italic.woff2) format('woff2'); font-weight: 200 900; unicode-range: U+0100-02FF; }
+@font-face { font-family: Literata; font-style: italic; src: url(@fontsource-variable/literata/files/literata-latin-wght-italic.woff2) format('woff2'); font-weight: 200 900; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Patrick Hand'; src: url(@fontsource/patrick-hand/files/patrick-hand-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02FF; }
+@font-face { font-family: 'Patrick Hand'; src: url(@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: JetBrains; src: url(@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 100 800; unicode-range: U+0100-02FF; }
+@font-face { font-family: JetBrains; src: url(@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 100 800; unicode-range: U+0000-00FF, U+2000-206F; }
+
+:root {
+  --akcent: #2743c4;
+  --na-akcencie: #fff;
+  --okladka: color-mix(in oklab, var(--akcent) 9%, #eef0f4);   /* boczny pasek */
+  --lista: color-mix(in oklab, var(--akcent) 4%, #f7f8fa);     /* kolumna listy, tła widoków */
+  --kartka: #ffffff;
+  --uniesione: #ffffff;                                        /* menu, okna, karty */
+  --tekst: #1c2236;
+  --tekst2: #586079;
+  --tekst3: #626a82;                                           /* tylko drobne, pomocnicze */
+  --linia: color-mix(in oklab, var(--tekst) 11%, transparent);
+  --najazd: color-mix(in oklab, var(--tekst) 6%, transparent);
+  --wybrane: color-mix(in oklab, var(--akcent) 13%, transparent);
+  --akcent-tlo: color-mix(in oklab, var(--akcent) 11%, transparent);
+  --margines: #e2546a;                                         /* czerwona linia marginesu */
+  --zly: #c0273f; --dobry: #14785a; --ostrzez: #96610a;
+  --kratka: color-mix(in oklab, var(--akcent) 13%, transparent);
+  --cien1: 0 1px 2px rgb(20 26 50 / .07), 0 2px 8px rgb(20 26 50 / .05);
+  --cien2: 0 4px 14px rgb(20 26 50 / .12), 0 18px 50px rgb(20 26 50 / .18);
+  --r1: 6px; --r2: 10px; --r3: 16px;
+  --ui: Figtree, 'Segoe UI', system-ui, sans-serif;
+  --tytuly: Bricolage, Figtree, system-ui, sans-serif;
+  --kod: JetBrains, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-motyw='ciemny'] {
+  --na-akcencie: #10131c;
+  --okladka: color-mix(in oklab, var(--akcent) 7%, #14161d);
+  --lista: color-mix(in oklab, var(--akcent) 4%, #181b23);
+  --kartka: #1d2029; --uniesione: #262a35;
+  --tekst: #e8eaf2; --tekst2: #a9b0c4; --tekst3: #8d95ab;
+  --margines: #a8485a; --zly: #ff8b9b; --dobry: #62d0a8; --ostrzez: #efbd5b;
+  --cien1: 0 1px 2px rgb(0 0 0 / .3); --cien2: 0 4px 14px rgb(0 0 0 / .35), 0 18px 50px rgb(0 0 0 / .5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body, #kajet { height: 100%; margin: 0; }
+body { font: 400 14px/1.45 var(--ui); color: var(--tekst); background: var(--okladka); overflow: hidden; -webkit-font-smoothing: antialiased; user-select: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+button:disabled { opacity: .45; cursor: default; }
+input, textarea { user-select: text; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3 { font-family: var(--tytuly); text-wrap: balance; letter-spacing: -.01em; }
+:focus-visible { outline: 2px solid var(--akcent); outline-offset: 1px; }
+::selection { background: color-mix(in oklab, var(--akcent) 26%, transparent); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--tekst) 20%, transparent); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in oklab, var(--tekst) 34%, transparent); }
+.ikona { display: inline-flex; flex: none; }
+hr { border: 0; border-top: 1px solid var(--linia); margin: 6px 0; width: 100%; }
+kbd { font: 500 11px/1.5 var(--ui); color: var(--tekst3); padding: 0 5px; border: 1px solid var(--linia); border-radius: 4px; white-space: nowrap; }
+small { font-size: 12px; color: var(--tekst3); }
+
+/* przyciski i pola */
+.guzik { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 30px; height: 30px; padding: 0 6px; border-radius: var(--r1); color: var(--tekst2); flex: none; }
+.guzik:hover:not(:disabled) { background: var(--najazd); color: var(--tekst); }
+.guzik.wl { background: var(--akcent-tlo); color: var(--akcent); }
+.przycisk { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 8px; font-weight: 600; border: 1px solid var(--linia); background: var(--uniesione); white-space: nowrap; }
+.przycisk:hover:not(:disabled) { border-color: color-mix(in oklab, var(--tekst) 26%, transparent); }
+.przycisk.glowny { background: var(--akcent); color: var(--na-akcencie); border-color: transparent; }
+.przycisk.glowny:hover:not(:disabled) { background: color-mix(in oklab, var(--akcent) 88%, var(--tekst)); }
+.przycisk.zly { background: var(--zly); color: var(--kartka); border-color: transparent; }
+.pole { width: 100%; height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--linia); background: var(--kartka); }
+textarea.pole { height: auto; padding: 10px 12px; resize: vertical; }
+.pole:focus { outline: 2px solid var(--akcent); outline-offset: -1px; }
+::placeholder { color: var(--tekst3); opacity: 1; }
+.przelacznik { appearance: none; width: 38px; height: 22px; margin: 0; border-radius: 20px; background: color-mix(in oklab, var(--tekst) 24%, transparent); position: relative; cursor: pointer; flex: none; transition: background .15s; }
+.przelacznik::after { content: ''; position: absolute; inset: 3px auto 3px 3px; width: 16px; border-radius: 50%; background: #fff; transition: translate .15s; }
+.przelacznik:checked { background: var(--akcent); }
+.przelacznik:checked::after { translate: 16px 0; background: var(--na-akcencie); }
+.wybor { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 9px; background: var(--najazd); }
+.wybor button { padding: 5px 12px; border-radius: 7px; font-weight: 500; color: var(--tekst2); }
+.wybor button.wl { background: var(--uniesione); color: var(--tekst); box-shadow: var(--cien1); }
+.wiersz-ust { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 11px 0; border-bottom: 1px solid var(--linia); }
+.wiersz-ust b { font-weight: 600; display: block; }
+.wiersz-ust small { display: block; max-width: 52ch; }
+
+/* menu */
+.menu-tlo { position: fixed; inset: 0; z-index: 60; }
+.menu { position: fixed; min-width: 210px; max-width: 340px; padding: 5px; background: var(--uniesione); border: 1px solid var(--linia); border-radius: var(--r2); box-shadow: var(--cien2); z-index: 61; max-height: calc(100vh - 16px); overflow-y: auto; }
+.menu:has(.podmenu) { overflow: visible; }
+.menu-poz { position: relative; }
+.menu-poz > button, .podpowiedzi > button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 9px; border-radius: 7px; }
+.menu-poz > button:hover, .menu-poz > button:focus-visible, .podpowiedzi > button.wl { background: var(--akcent-tlo); outline: none; }
+.menu-poz > button.zla { color: var(--zly); }
+.menu-ik { width: 18px; display: inline-flex; justify-content: center; color: var(--tekst2); flex: none; }
+.zla .menu-ik { color: inherit; }
+.menu-nazwa { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-nazwa small { display: block; }
+.menu-naglowek { padding: 7px 9px 4px; font-size: 12px; font-weight: 600; color: var(--tekst3); }
+.podmenu { position: absolute; left: calc(100% + 2px); top: -6px; max-height: 60vh; }
+.podmenu.w-lewo { left: auto; right: calc(100% + 2px); }
+.podpowiedzi { max-height: 330px; min-width: 250px; z-index: 55; }
+.kropka { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
+
+/* okna */
+.modal-tlo { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgb(14 18 34 / .38); animation: pojaw .12s; }
+.modal { display: flex; flex-direction: column; width: min(560px, 100%); max-height: calc(100vh - 48px); background: var(--uniesione); border-radius: var(--r3); box-shadow: var(--cien2); outline: none; overflow: hidden; }
+.modal.maly { width: min(420px, 100%); }
+.modal > header { display: flex; align-items: center; justify-content: space-between; padding: 16px 14px 8px 22px; }
+.modal h2 { font-size: 20px; font-weight: 700; }
+.modal form, .modal-srodek { padding: 4px 22px 20px; overflow-y: auto; }
+.modal form { display: grid; gap: 10px; }
+.modal footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.modal-tekst { color: var(--tekst2); white-space: pre-line; }
+.blad { color: var(--zly); font-weight: 500; }
+@keyframes pojaw { from { opacity: 0; } }
+
+.toasty { position: fixed; bottom: 22px; left: 50%; translate: -50%; display: grid; gap: 8px; justify-items: center; z-index: 80; pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-radius: 10px; background: #1c2236; color: #f2f4fa; box-shadow: var(--cien2); max-width: min(620px, 90vw); pointer-events: auto; animation: wjazd .18s ease-out; }
+[data-motyw='ciemny'] .toast { background: #e8eaf2; color: #1c2236; }
+.toast button { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@keyframes wjazd { from { opacity: 0; translate: 0 8px; } }
+
+.pusto { display: grid; justify-items: center; gap: 6px; padding: 48px 28px; text-align: center; color: var(--tekst2); }
+.pusto h3 { font-size: 17px; color: var(--tekst); }
+.pusto p { max-width: 38ch; text-wrap: balance; }
+.pusto-ik { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 16px; color: var(--akcent); background: var(--akcent-tlo); margin-bottom: 6px; }
+
+/* pełnoekranowe widoki (Dziś, Zadania, Kalendarz, Fiszki, Mapa): .widok > .widok-gora + .widok-tresc */
+.widok { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--lista); }
+.widok-gora { height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; app-region: drag; padding-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 16px); }
+.widok-gora button, .widok-gora input, .widok-gora .wybor { app-region: no-drag; }
+.widok-tresc { flex: 1; overflow-y: auto; padding: 8px 40px 48px; }
+.widok-srodek { max-width: 920px; margin: 0 auto; }
+.widok h1 { font-size: 30px; font-weight: 750; line-height: 1.15; }
+.karta { background: var(--uniesione); border: 1px solid var(--linia); border-radius: var(--r2); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

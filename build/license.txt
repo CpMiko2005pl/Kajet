@@ -1,0 +1,45 @@
+﻿KAJET: WARUNKI UŻYTKOWANIA
+==========================
+
+Kajet jest darmowy i ma otwarty kod na licencji MIT. Możesz go używać,
+kopiować, zmieniać i przekazywać dalej, prywatnie i w firmie. Pełny tekst
+licencji jest w pliku LICENSE w repozytorium i w folderze programu
+(resources\licencje).
+
+Program dostajesz takim, jaki jest, bez gwarancji. Autor nie odpowiada za
+szkody wynikłe z jego używania. Rób kopie ważnych notatek.
+
+TWOJE DANE
+----------
+
+Notatki, załączniki i ustawienia są zapisywane na Twoim komputerze. Po
+odinstalowaniu programu zostają na dysku; możesz je usunąć samodzielnie.
+
+PARTNERZY
+---------
+
+Instalator pokazuje reklamy trzech partnerów: ProZlecenie.pl, CyberScope.pl
+i gry Escape from Tabako. Ich strony otwierają się tylko po kliknięciu.
+Instalator nie dodaje żadnych innych programów.
+
+Nazwy, znaki i obrazki partnerów należą do ich właścicieli i nie są objęte
+licencją MIT.
+
+SKŁADNIKI INNYCH AUTORÓW
+------------------------
+
+- Electron (MIT) i Chromium (licencje w pliku LICENSES.chromium.html)
+- TipTap i ProseMirror (MIT)
+- Preact (MIT)
+- KaTeX (MIT)
+- ikony Lucide (ISC)
+- czcionki Figtree, Literata, Bricolage Grotesque, JetBrains Mono
+  i Patrick Hand (SIL Open Font License 1.1)
+
+IN ENGLISH
+----------
+
+Kajet is free, open-source software under the MIT license, provided without
+any warranty. Your notes stay on your computer. The installer shows ads from
+three partners; their websites open only when you click them. Partner names
+and pictures belong to their owners and are not covered by the MIT license.

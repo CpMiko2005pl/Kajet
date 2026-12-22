@@ -1,0 +1,123 @@
+appId: fun.tacticalops.kajet
+productName: Kajet
+copyright: Copyright (c) 2026 BiNoX, licencja MIT
+directories:
+  output: wydanie
+  buildResources: build
+
+# Wszystko jest spakowane esbuildem do dist-app, dlatego bez node_modules
+files:
+  - dist-app/**
+  - package.json
+asar: true
+electronLanguages: [pl, en-US]
+publish: null
+npmRebuild: false
+afterPack: scripts/after-pack.js
+
+extraResources:
+  - { from: LICENSE, to: licencje/Kajet-MIT.txt }
+  - { from: node_modules/@tiptap/core/LICENSE.md, to: licencje/TipTap-MIT.txt }
+  - { from: node_modules/prosemirror-view/LICENSE, to: licencje/ProseMirror-MIT.txt }
+  - { from: node_modules/preact/LICENSE, to: licencje/Preact-MIT.txt }
+  - { from: node_modules/katex/LICENSE, to: licencje/KaTeX-MIT.txt }
+  - { from: node_modules/lucide-static/LICENSE, to: licencje/Lucide-ISC.txt }
+  - { from: node_modules/@fontsource-variable/figtree/LICENSE, to: licencje/Figtree-OFL.txt }
+  - { from: node_modules/@fontsource-variable/literata/LICENSE, to: licencje/Literata-OFL.txt }
+  - { from: node_modules/@fontsource-variable/bricolage-grotesque/LICENSE, to: licencje/Bricolage-Grotesque-OFL.txt }
+  - { from: node_modules/@fontsource-variable/jetbrains-mono/LICENSE, to: licencje/JetBrains-Mono-OFL.txt }
+  - { from: node_modules/@fontsource/patrick-hand/LICENSE, to: licencje/Patrick-Hand-OFL.txt }
+
+win:
+  icon: build/icon.ico
+  target:
+    - { target: nsis, arch: [x64] }
+  signAndEditExecutable: false
+  signtoolOptions:
+    sign: ./scripts/no-sign.js
+
+nsis:
+  artifactName: Kajet-Setup-${version}.exe
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Kajet
+  uninstallDisplayName: Kajet
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  multiLanguageInstaller: true
+  installerLanguages: [pl_PL, en_US]
+  language: '1045'
+  license: build/license.txt
+  include: build/installer.nsh
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  # Pliki domyślne; build/installer.nsh podmienia je na wersję w skali ekranu
+  installerSidebar: build/instalator/bok-pl-96.bmp
+  uninstallerSidebar: build/instalator/bok-odinstaluj-96.bmp
+  installerHeader: build/instalator/naglowek-96.bmp
+  differentialPackage: false
+
+linux:
+  executableName: kajet
+  icon: build/icon-1024.png
+  category: Office
+  maintainer: BiNoX <197139355+CpMiko2005pl@users.noreply.github.com>
+  vendor: BiNoX
+  synopsis: Notatnik, który trzyma notatki na Twoim komputerze
+  description: >-
+    Notatnik z wygodnym edytorem, folderami i tagami, zadaniami z terminami, kalendarzem,
+    fiszkami, mapą połączeń i szyfrowanym sejfem. Notatki zostają na Twoim komputerze.
+  desktop:
+    entry:
+      Name: Kajet
+      Comment: Notatnik, który trzyma notatki na Twoim komputerze
+      Comment[en]: Notebook that keeps your notes on your computer
+      Keywords: notatki;notatnik;zadania;kalendarz;fiszki;notes;
+      StartupWMClass: Kajet
+  target:
+    - { target: deb, arch: [x64] }
+    - { target: AppImage, arch: [x64] }
+deb:
+  artifactName: Kajet-${version}-linux-amd64.deb
+  priority: optional
+  depends:
+    - libgtk-3-0 | libgtk-3-0t64
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0 | libatspi2.0-0t64
+    - libuuid1
+    - libsecret-1-0
+    - libasound2 | libasound2t64
+    - libgbm1
+appImage:
+  artifactName: Kajet-${version}-linux-x86_64.AppImage
+
+mac:
+  icon: build/icon.icns
+  category: public.app-category.productivity
+  target: [dmg]
+  # Podpis ad hoc: bez niego Apple Silicon nie uruchomi programu. Bez notaryzacji.
+  identity: '-'
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  notarize: false
+  darkModeSupport: true
+  minimumSystemVersion: '11.0'
+  extendInfo:
+    NSMicrophoneUsageDescription: Kajet używa mikrofonu tylko wtedy, gdy nagrywasz notatkę głosową.
+dmg:
+  artifactName: Kajet-${version}-mac-${arch}.dmg
+  title: Kajet ${version}
+  background: build/background.png
+  iconSize: 96
+  window: { width: 600, height: 400 }
+  contents:
+    - { x: 160, y: 150, type: file }
+    - { x: 440, y: 150, type: link, path: /Applications }
